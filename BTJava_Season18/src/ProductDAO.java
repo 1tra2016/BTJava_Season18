@@ -143,4 +143,28 @@ public class ProductDAO{
         }
     }
 
+    public static void searchProductByID(int id) {
+        String sql =  "CALL get_infor_product(?,?)";
+        try(Connection con = DBConnection.getConnection()){
+            con.setAutoCommit(false);
+            CallableStatement cs = con.prepareCall(sql);
+            cs.setInt(1, id);
+            cs.registerOutParameter(2, Types.REF_CURSOR);
+            cs.execute();
+
+            ResultSet rs = (ResultSet) cs.getObject(2);
+
+            while (rs.next()) {
+                System.out.println(
+                        rs.getInt("product_id") + " | " +
+                                rs.getString("product_name") + " | " +
+                                rs.getFloat("product_price") + " | "+
+                                rs.getString("product_catalog")
+                );
+            }
+            con.commit();
+        }catch(Exception e){
+            e.printStackTrace();
+        }
+    }
 }

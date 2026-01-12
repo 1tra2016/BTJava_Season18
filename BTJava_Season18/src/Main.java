@@ -1,4 +1,5 @@
 import java.time.LocalDate;
+import java.util.InputMismatchException;
 import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
@@ -15,7 +16,7 @@ public class Main {
             System.out.println("7. Thống kê số lượng sản phẩm theo danh mục");
             System.out.println("0. Thoát");
 
-            System.out.print("Chọn: ");
+            System.out.print("Lựa chọn của bạn: ");
             int choice = Integer.parseInt(sc.nextLine());
 
             switch (choice) {
@@ -24,8 +25,16 @@ public class Main {
                 case 2 -> {
                     System.out.print("Tên: ");
                     String name = sc.nextLine();
-                    System.out.print("Giá: ");
-                    float price = Float.parseFloat(sc.nextLine());
+                    float price;
+                    while(true){
+                        try{
+                            System.out.print("Giá: ");
+                            price = Float.parseFloat(sc.nextLine());
+                            break;
+                        } catch( NumberFormatException e){
+                            System.out.println("Phải nhập số");
+                        }
+                    }
                     System.out.print("Tiêu đề: ");
                     String title = sc.nextLine();
                     System.out.print("Danh mục: ");
@@ -41,10 +50,20 @@ public class Main {
                 case 3 -> {
                     System.out.print("ID: ");
                     int id = Integer.parseInt(sc.nextLine());
+                    System.out.print("Thông tin cũ: ");
+                    ProductDAO.searchProductByID(id);
                     System.out.print("Tên mới: ");
                     String name = sc.nextLine();
-                    System.out.print("Giá mới: ");
-                    float price = Float.parseFloat(sc.nextLine());
+                    float price;
+                    while(true){
+                        try{
+                            System.out.print("Giá mới: ");
+                            price = Float.parseFloat(sc.nextLine());
+                            break;
+                        } catch( NumberFormatException e){
+                            System.out.println("Phải nhập số");
+                        }
+                    }
                     System.out.print("Tiêu đề: ");
                     String title = sc.nextLine();
                     System.out.print("Danh mục: ");
